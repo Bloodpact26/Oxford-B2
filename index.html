@@ -5815,13 +5815,13 @@ function rPractice(){
  document.getElementById('pquit').onclick=()=>{pr.on=false;pr.cur=null;rPractice()};
  document.getElementById('psh').onclick=hordeReveal}
 function hordeReveal(){if(!pr.on||!pr.cur||pr.shown)return;pr.shown=true;w9click();const c=pr.cur;document.getElementById('pback').style.display='flex';
- document.getElementById('pctl').innerHTML=`<div class="btns2"><button class="g g3" id="pok">Gewusst ✓ (1)</button><button class="g g1" id="pbad">Nicht gewusst ✗ (2)</button></div>`;
+ document.getElementById('pctl').innerHTML=`<div class="btns2" style="grid-template-columns:1fr 2fr"><button class="g g1" id="pbad">Nicht gewusst ✗ (1)</button><button class="g g3" id="pok">Gewusst ✓ (2)</button></div>`;
  document.getElementById('pok').onclick=()=>hordeAnswer(true);document.getElementById('pbad').onclick=()=>hordeAnswer(false)}
 function hordeAnswer(ok){if(!pr.on||!pr.shown)return;const c=pr.cur;pr.seen++;w9fx(ok);
  if(ok){pr.ok++;pr.streak++;pr.best=Math.max(pr.best,pr.streak)}else{pr.bad++;pr.streak=0;const k=Math.min(pr.queue.length,3+Math.floor(Math.random()*5));pr.queue.splice(k,0,c)}
  hordeNext();rPractice()}
 document.addEventListener('keydown',e=>{if(view!=='practice'||!pr.on||!pr.cur||document.getElementById('edov')||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
- if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(!pr.shown)hordeReveal()}else if(pr.shown&&(e.key==='1'||e.key==='2')){hordeAnswer(e.key==='1')}});
+ if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(!pr.shown)hordeReveal()}else if(pr.shown&&(e.key==='1'||e.key==='2')){hordeAnswer(e.key==='2')}});
 function rStats(){const vis=CARDS.filter(c=>S.cards[c.id]||!S.set.off.includes(c.cat));let nw=0,lrn=0,yg=0,mt=0,hid=0;
  const CATS=getCats().filter(c=>vis.some(x=>x.cat===c));const per={};CATS.forEach(c=>per[c]={t:0,k:0,h:0});
  // Ausgeblendete Karten (state 'suspended') zählen nicht zum Total – weder gesamt noch pro Kategorie
@@ -5959,7 +5959,7 @@ function rSet(){const T=S.set;
 // ---------- Imperium v9: Beschriftung, Ident-Code, Feedback, Klick ----------
 const W9={nav:{'Lernen':'Lexicanum','Fortschritt':'Archiv','Wörter':'Index','Einstellungen':'Ritus'},
  txt:{'Antwort zeigen':'Daten entsiegeln','Antwort zeigen (Leertaste)':'Daten entsiegeln (Leertaste)','Antwort zeigen (Leertaste)':'Daten entsiegeln (Leertaste)','Weiß ich nicht':'Unbekannt','Prüfen (Enter)':'Prüfen (Enter)',
-  'Gewusst ✓ (1)':'Bestätigt ✓ (1)','Nicht gewusst ✗ (2)':'Verworfen ✗ (2)','↧ Ans Ende stellen':'↧ Zurückstellen','↧ Ans Ende gestellt':'↧ Zurückgestellt','Horde starten':'Horde entfesseln','Horde beenden':'Horde abbrechen',
+  'Gewusst ✓ (2)':'Bestätigt ✓ (2)','Nicht gewusst ✗ (1)':'Verworfen ✗ (1)','↧ Ans Ende stellen':'↧ Zurückstellen','↧ Ans Ende gestellt':'↧ Zurückgestellt','Horde starten':'Horde entfesseln','Horde beenden':'Horde abbrechen',
   'Für heute geschafft!':'Tagespflicht erfüllt.','Für jetzt geschafft!':'Vorerst erfüllt.','Komm morgen wieder.':'Der Cogitator ruht bis morgen.','Lernserie':'Tage im Dienst','Problemwörter':'Ketzerische Einträge',
   'Nie wieder zeigen':'Eintrag versiegeln','✎ Karte bearbeiten':'✎ Eintrag ändern','Schon bekannt (21 Tage Pause)':'Bereits archiviert (21 Tage)','Welle beendet':'Welle abgewehrt','Gesamt':'Archivstand','Nach Kategorie':'Nach Klasse'},
  grade:{'Nochmal':'Verworfen','Schwer':'Zäh','Gut':'Bestätigt','Leicht':'Trivial'}};
